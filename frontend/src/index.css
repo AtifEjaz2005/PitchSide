@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-300: #e7ff8c;
+  --color-emerald-400: #d4f833;
+  --color-emerald-500: #bef264;
+  --color-emerald-600: #a3e635;
+  --color-slate-950: #070a06;
+  --color-slate-900: #11160e;
+  --color-slate-800: #222b1d;
+  --color-slate-700: #33402b;
+
+  /* Wider page container so left/right margins are slim on desktop */
+  --container-6xl: 90rem;
+  --container-5xl: 82rem;
+}
+
+@layer base {
+  body {
+    background-color: #070a06;
+    background-image: radial-gradient(circle at 20% 0%, rgba(190, 242, 100, 0.08), transparent 45%);
+    color: #f4f6f0;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #070a06 inset !important;
+    -webkit-text-fill-color: #f4f6f0 !important;
+    caret-color: #f4f6f0;
+  }
+
+  /* Remove ugly white browser up/down arrows on number inputs */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Floating button styling across the entire application */
+  button:not([data-inline="true"]),
+  a[class*="bg-emerald"],
+  a[class*="border-slate-700"],
+  a[class*="border-emerald"] {
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(190, 242, 100, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  button:not([data-inline="true"]):hover:not(:disabled),
+  a[class*="bg-emerald"]:hover,
+  a[class*="border-slate-700"]:hover,
+  a[class*="border-emerald"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -6px rgba(190, 242, 100, 0.32), 0 0 0 1px rgba(212, 248, 51, 0.35);
+  }
+
+  button:not([data-inline="true"]):active:not(:disabled),
+  a[class*="bg-emerald"]:active {
+    transform: translateY(0px);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
