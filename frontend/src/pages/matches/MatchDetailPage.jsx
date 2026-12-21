@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { getMatchByIdRequest } from '../../services/matchService';
 import LineupBuilder from '../../components/matches/LineupBuilder';
 import MatchReportForm from '../../components/matches/MatchReportForm';
+import MatchComments from '../../components/matches/MatchComments';
 import Spinner from '../../components/common/Spinner';
 
 const EVENT_BADGES = {
@@ -73,6 +74,7 @@ const MatchDetailPage = () => {
         </div>
       )}
 
+      {/* Scoreboard */}
       <div className="rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-center space-y-4">
         <p className="text-xs uppercase tracking-wider text-emerald-400 font-semibold">
           {match.tournamentId?.name} • {match.round} • {match.status}
@@ -95,6 +97,7 @@ const MatchDetailPage = () => {
         </div>
       </div>
 
+      {/* Match Events Timeline */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-6">
         <h2 className="text-lg font-semibold text-white mb-4">Match Events</h2>
         {match.events?.length === 0 ? (
@@ -110,7 +113,7 @@ const MatchDetailPage = () => {
                     <span className={`rounded-full border px-2.5 py-0.5 text-[11px] uppercase font-semibold ${EVENT_BADGES[ev.type]}`}>
                       {ev.type.replace('_', ' ')}
                     </span>
-                    <span className="font-medium text-white">{ev.playerId?.name}</span>
+                    <span className="font-medium text-white">{ev.playerId?.name || 'Player'}</span>
                     {ev.assistBy && <span className="text-xs text-slate-400">(Assist: {ev.assistBy.name})</span>}
                     {ev.substitutedFor && <span className="text-xs text-slate-400">(For: {ev.substitutedFor.name})</span>}
                   </div>
@@ -124,6 +127,7 @@ const MatchDetailPage = () => {
         {match.reportNotes && <p className="mt-4 text-xs text-slate-400 border-t border-slate-800 pt-3">Official Notes: {match.reportNotes}</p>}
       </div>
 
+      {/* Starting XIs Display */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {[
           { label: match.teamA?.name, list: match.lineups?.teamA || [] },
@@ -149,6 +153,7 @@ const MatchDetailPage = () => {
         ))}
       </div>
 
+      {/* Authorized Lineup Builders */}
       {(canManageTeamA || canManageTeamB) && match.status !== 'cancelled' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {canManageTeamA && (
@@ -160,9 +165,13 @@ const MatchDetailPage = () => {
         </div>
       )}
 
+      {/* Official Post-Match Report Form */}
       {canSubmitReport && (
         <MatchReportForm match={match} onSubmitted={handleUpdated} onError={setError} />
       )}
+
+      {/* Post-Match Comments & Interaction */}
+      <MatchComments matchId={match._id} />
     </div>
   );
 };
