@@ -20,6 +20,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import { notFoundHandler, errorHandler } from './middleware/errorMiddleware.js';
 
 const app = express();
+const allowedOrigin = env.clientUrl.replace(/\/$/, '');
 
 app.use(
   helmet({
@@ -28,7 +29,7 @@ app.use(
 );
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin: allowedOrigin,
     credentials: true,
   })
 );
@@ -54,11 +55,14 @@ app.use('/api/admin', adminRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-const startServer = async () => {
-  await connectDB();
-  app.listen(env.port, () => {
-    console.log(`PitchSide server running in ${env.nodeEnv} mode on port ${env.port}`);
-  });
-};
+if (!process.env.VERCEL) {
+  const startServer = async () => {
+    await connectDB();
+    app.listen(env.port, () => {
+      console.log(`PitchSide server running in ${env.nodeEnv} mode on port ${env.port}`);
+    });
+  };
+  startServer();
+}
 
-startServer();
+export default app;

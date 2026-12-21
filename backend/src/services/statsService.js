@@ -1,12 +1,12 @@
 import mongoose from 'mongoose';
 import Match from '../models/Match.js';
-import { buildLeagueStandingsPipeline } from '../../../database/aggregations/leagueStandingsPipeline.js';
-import { buildTopScorersPipeline } from '../../../database/aggregations/topScorersPipeline.js';
-import { buildTopAssistsPipeline } from '../../../database/aggregations/topAssistsPipeline.js';
-import { buildPlayerPerformancePipeline } from '../../../database/aggregations/playerPerformancePipeline.js';
-import { buildTeamPerformancePipeline } from '../../../database/aggregations/teamPerformancePipeline.js';
-import { buildTournamentStatsPipeline } from '../../../database/aggregations/tournamentStatsPipeline.js';
-import { buildMatchStatsPipeline } from '../../../database/aggregations/matchStatsPipeline.js';
+import { buildLeagueStandingsPipeline } from '../aggregations/leagueStandingsPipeline.js';
+import { buildTopScorersPipeline } from '../aggregations/topScorersPipeline.js';
+import { buildTopAssistsPipeline } from '../aggregations/topAssistsPipeline.js';
+import { buildPlayerPerformancePipeline } from '../aggregations/playerPerformancePipeline.js';
+import { buildTeamPerformancePipeline } from '../aggregations/teamPerformancePipeline.js';
+import { buildTournamentStatsPipeline } from '../aggregations/tournamentStatsPipeline.js';
+import { buildMatchStatsPipeline } from '../aggregations/matchStatsPipeline.js';
 
 const toObjectId = (id, label = 'ID') => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
